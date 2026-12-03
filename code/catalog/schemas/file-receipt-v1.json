@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gnd:file-receipt-v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "gnd.file-receipt.v1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "candidate_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "flow_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "reservation_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reservation_generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "enum": [
+        "placed",
+        "withdrawn",
+        "partial"
+      ]
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "enum": [
+              "complete",
+              "partial",
+              "failed"
+            ]
+          },
+          "sha256": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "byte_length": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "root_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "relative_path": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "root_id",
+              "relative_path"
+            ],
+            "additionalProperties": false
+          },
+          "destination": {
+            "type": "object",
+            "properties": {
+              "root_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "relative_path": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "root_id",
+              "relative_path"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "removed",
+              "retained_shared"
+            ]
+          },
+          "copy_verified": {
+            "type": "boolean"
+          },
+          "occurrence_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "occurrence_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "key",
+          "outcome",
+          "sha256",
+          "byte_length"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "occurrence_id": [
+            "occurrence_version"
+          ],
+          "occurrence_version": [
+            "occurrence_id"
+          ]
+        }
+      },
+      "minItems": 1
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "format",
+    "receipt_id",
+    "candidate_id",
+    "flow_id",
+    "reservation_id",
+    "manifest_sha256",
+    "reservation_generation",
+    "state",
+    "members",
+    "evidence_sha256"
+  ],
+  "additionalProperties": false,
+  "$comment": "Digest is canonical receipt excluding evidence_sha256. Structural validation never establishes trusted import provenance or filesystem observation.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "withdrawn"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "members": {
+            "items": {
+              "required": [
+                "disposition",
+                "copy_verified"
+              ],
+              "properties": {
+                "copy_verified": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "members": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "disposition"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "copy_verified"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "occurrence_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "occurrence_version"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

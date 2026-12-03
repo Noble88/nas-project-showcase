@@ -1,0 +1,84 @@
+{
+  "target_id": "UNBOUND-GND-FIXTURE-PG",
+  "connection_env": "UNBOUND_DEPLOYMENT_CREDENTIAL_REFERENCE",
+  "named_operations": {
+    "gnd.profile.register.v1": {
+      "sql": "SELECT gnd_api.profile_register_v1($1::jsonb) AS response;"
+    },
+    "gnd.environment.configure.v1": {
+      "sql": "SELECT gnd_api.environment_configure_v1($1::jsonb) AS response;"
+    },
+    "gnd.organization.record.v1": {
+      "sql": "SELECT gnd_api.organization_record_v1($1::jsonb) AS response;"
+    },
+    "gnd.reference.record.v1": {
+      "sql": "SELECT gnd_api.reference_record_v1($1::jsonb) AS response;"
+    },
+    "gnd.candidate.prepare.v1": {
+      "sql": "SELECT gnd_api.candidate_prepare_v1($1::jsonb) AS response;"
+    },
+    "gnd.candidate.abandon.v1": {
+      "sql": "SELECT gnd_api.candidate_abandon_v1($1::jsonb) AS response;"
+    },
+    "gnd.assessment.record.v1": {
+      "sql": "SELECT gnd_api.assessment_record_v1($1::jsonb) AS response;"
+    },
+    "gnd.relation.record.v1": {
+      "sql": "SELECT gnd_api.relation_record_v1($1::jsonb) AS response;"
+    },
+    "gnd.relation.decide.v1": {
+      "sql": "SELECT gnd_api.relation_decide_v1($1::jsonb) AS response;"
+    },
+    "gnd.admit.publish.v1": {
+      "sql": "SELECT gnd_api.admit_publish_v1($1::jsonb) AS response;"
+    },
+    "gnd.metadata.amend.v1": {
+      "sql": "SELECT gnd_api.metadata_amend_v1($1::jsonb) AS response;"
+    },
+    "gnd.withdraw.begin.v1": {
+      "sql": "SELECT gnd_api.withdraw_begin_v1($1::jsonb) AS response;"
+    },
+    "gnd.withdraw.complete.v1": {
+      "sql": "SELECT gnd_api.withdraw_complete_v1($1::jsonb) AS response;"
+    },
+    "gnd.readmit.publish.v1": {
+      "sql": "SELECT gnd_api.readmit_publish_v1($1::jsonb) AS response;"
+    },
+    "gnd.derive.publish.v1": {
+      "sql": "SELECT gnd_api.derive_publish_v1($1::jsonb) AS response;"
+    },
+    "gnd.retire.v1": {
+      "sql": "SELECT gnd_api.retire_v1($1::jsonb) AS response;"
+    },
+    "gnd.inventory.search.v1": {
+      "sql": "SELECT gnd_api.inventory_search_v1($1::jsonb) AS response;"
+    },
+    "gnd.item.context.v1": {
+      "sql": "SELECT gnd_api.item_context_v1($1::jsonb) AS response;"
+    },
+    "gnd.relation.neighbors.v1": {
+      "sql": "SELECT gnd_api.relation_neighbors_v1($1::jsonb) AS response;"
+    },
+    "gnd.assessment.queue.v1": {
+      "sql": "SELECT gnd_api.assessment_queue_v1($1::jsonb) AS response;"
+    },
+    "gnd.candidate.inspect.v1": {
+      "sql": "SELECT gnd_api.candidate_inspect_v1($1::jsonb) AS response;"
+    },
+    "gnd.operation.inspect.v1": {
+      "sql": "SELECT gnd_api.operation_inspect_v1($1::jsonb) AS response;"
+    },
+    "gnd.history.list.v1": {
+      "sql": "SELECT gnd_api.history_list_v1($1::jsonb) AS response;"
+    },
+    "gnd.review.list.v1": {
+      "sql": "SELECT gnd_api.review_list_v1($1::jsonb) AS response;"
+    },
+    "gnd.occurrence.prepare.v1": {
+      "sql": "SELECT gnd_api.occurrence_prepare_v1($1::jsonb) AS response;"
+    },
+    "gnd.occurrence.publish.v1": {
+      "sql": "SELECT gnd_api.occurrence_publish_v1($1::jsonb) AS response;"
+    }
+  }
+}

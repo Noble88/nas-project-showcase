@@ -1,0 +1,46 @@
+{
+  "api_version": "gnd.v1",
+  "operation_id": "00000000-0000-4000-8000-000000000009",
+  "flow_id": "00000000-0000-4000-8000-000000000006",
+  "expected_revisions": {
+    "00000000-0000-4000-8000-000000000005": 0,
+    "00000000-0000-4000-8000-000000000007": 0,
+    "00000000-0000-4000-8000-000000000004": 1
+  },
+  "actor": {
+    "id": "fixture-author",
+    "basis": "invented candidate example"
+  },
+  "input": {
+    "manifest": {
+      "format": "gnd.manifest.v1",
+      "candidate_id": "00000000-0000-4000-8000-000000000005",
+      "flow_id": "00000000-0000-4000-8000-000000000006",
+      "item_id": "00000000-0000-4000-8000-000000000007",
+      "revision_id": "00000000-0000-4000-8000-000000000008",
+      "profile_set_id": "00000000-0000-4000-8000-000000000003",
+      "environment_id": "00000000-0000-4000-8000-000000000004",
+      "members": [
+        {
+          "key": "primary",
+          "kind": "file",
+          "source": {
+            "root_id": "FIXTURE-SOURCE",
+            "relative_path": "example.txt"
+          },
+          "destination": {
+            "root_id": "FIXTURE-DESTINATION",
+            "relative_path": "example.txt"
+          },
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0,
+          "required": true
+        }
+      ]
+    },
+    "manifest_sha256": "d28bab26c9a7f80d64900620af48f9569b9794462be6039962bb96c47ab8ba0b",
+    "name": "Example",
+    "owner_key": "fixture",
+    "kind": "file"
+  }
+}

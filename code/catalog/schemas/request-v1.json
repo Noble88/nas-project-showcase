@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gnd:request-v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "api_version": {
+          "const": "gnd.v1"
+        },
+        "operation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "flow_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "expected_revisions": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "api_version",
+        "operation_id",
+        "flow_id",
+        "expected_revisions",
+        "actor",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "api_version": {
+          "const": "gnd.v1"
+        },
+        "input": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "api_version",
+        "input"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$comment": "Choose branch by named operation. Trusted raw parser also rejects duplicate keys, floats, nonfinite numbers, surrogates and depth >64. JSON Schema alone cannot enforce raw duplicate rejection or encoded size."
+}

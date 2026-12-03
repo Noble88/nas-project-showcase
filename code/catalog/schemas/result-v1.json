@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gnd:result-v1",
+  "type": "object",
+  "properties": {
+    "api_version": {
+      "const": "gnd.v1"
+    },
+    "operation_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "applied",
+        "replayed",
+        "rejected",
+        "found"
+      ]
+    },
+    "data": {
+      "type": "object"
+    },
+    "revisions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "revision_conflict",
+                "operation_identity_conflict",
+                "profile_conflict",
+                "mandatory_requirement_unsatisfied",
+                "stale_assessment",
+                "invalid_endpoint",
+                "transition_not_allowed",
+                "manifest_mismatch",
+                "placement_unverified",
+                "shared_reference_conflict",
+                "cursor_stale"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "details": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "details"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "original_status": {
+      "enum": [
+        "applied",
+        "rejected"
+      ]
+    },
+    "original_result": {
+      "allOf": [
+        {
+          "$ref": "#"
+        },
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "applied",
+                "rejected"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "api_version",
+    "operation_id",
+    "status",
+    "data",
+    "revisions",
+    "generation",
+    "coverage",
+    "warnings",
+    "error"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "replayed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "original_status",
+          "original_result"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "original_status"
+              ]
+            },
+            {
+              "required": [
+                "original_result"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "enum": [
+                  "revision_conflict",
+                  "operation_identity_conflict",
+                  "profile_conflict",
+                  "mandatory_requirement_unsatisfied",
+                  "stale_assessment",
+                  "invalid_endpoint",
+                  "transition_not_allowed",
+                  "manifest_mismatch",
+                  "placement_unverified",
+                  "shared_reference_conflict",
+                  "cursor_stale"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "details"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation_id": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "operation_id": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "found",
+              "rejected"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

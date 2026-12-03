@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>TCC · Workspace Workshop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="fixture-shell.js" defer></script>
+  <script src="presentation.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <header class="hud">
+    <div class="brand"><strong>TCC</strong><span>Workspace Workshop</span></div>
+    <div class="global-tools">
+      <button id="global-home" type="button" aria-label="Jump Main Workspace To Home">⌂</button>
+      <span class="demo-badge">Fictional · No NAS Access</span>
+      <span id="read-count">0 Reads</span>
+      <div class="demo-tools">
+        <button id="demo-toggle" type="button" aria-label="Demo Conditions: Normal" aria-expanded="false" aria-controls="demo-panel"><span aria-hidden="true">⚗</span><span id="demo-condition">Normal</span></button>
+        <section id="demo-panel" class="demo-panel" aria-label="Fictional Demo Conditions" hidden>
+          <h2>Demo Conditions</h2>
+          <label for="scenario">Future Fictional Reads</label>
+          <select id="scenario">
+            <option value="normal">Normal</option>
+            <option value="slow">Slow</option>
+            <option value="failed">Failed Read</option>
+            <option value="unavailable">Fully Unavailable</option>
+            <option value="unknown">Unknown Outcome</option>
+            <option value="partial">Partial Results</option>
+            <option value="stale">Old Observation</option>
+          </select>
+          <p>Applies when you next Open or Refresh. Existing observations stay unchanged.</p>
+          <p class="build-label">Revision 12 · Fictional Only · Resets On Reload</p>
+        </section>
+      </div>
+    </div>
+  </header>
+  <div class="app">
+    <div id="pane-rail" class="pane-rail" aria-label="Workspaces"></div>
+  </div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <section id="column-panel" class="column-panel" role="dialog" aria-label="Explorer Columns" hidden></section>
+  <noscript>This local demonstration needs JavaScript. It does not connect to the NAS.</noscript>
+</body>
+</html>

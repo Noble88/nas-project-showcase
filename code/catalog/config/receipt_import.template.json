@@ -1,0 +1,9 @@
+{
+  "target_id": "UNBOUND-GND-FIXTURE-PG",
+  "connection_env": "UNBOUND_DEPLOYMENT_CREDENTIAL_REFERENCE",
+  "named_operations": {
+    "gnd.receipt.import.v1": {
+      "sql": "SELECT gnd_api.receipt_import_v1($1::jsonb) AS response;"
+    }
+  }
+}
